@@ -2,6 +2,8 @@
 
 A web app that classifies Tunisian comments, written in **Arabic letters** or in **Latin letters** (Arabizi, such as "barnemej behi barcha"). It works in Arabic, French and English.
 
+**[Try the live demo](https://tunisian-hate-speech.streamlit.app/)** (light version). If the demo is asleep, click the button to wake it up and wait a little.
+
 ![The app, with the list of models](docs/app.jpg)
 
 > The screenshots and examples contain insults, because that is what the models detect.
