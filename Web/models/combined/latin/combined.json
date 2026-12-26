@@ -1,0 +1,16 @@
+{
+  "description": "SVM + DziriBERT",
+  "labels": [
+    "normal",
+    "offensive"
+  ],
+  "svm": "svm.joblib",
+  "transformers": [
+    "DziriBERT"
+  ],
+  "test_scores": {
+    "Macro F1": 0.892,
+    "Macro F1, random comments only": 0.767
+  },
+  "note": "Trained and tested on labels chosen by an AI, not checked by a person."
+}

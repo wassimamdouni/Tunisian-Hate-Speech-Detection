@@ -1,0 +1,19 @@
+{
+  "description": "SVM + AraBERT + TunBERT",
+  "labels": [
+    "normal",
+    "abusive",
+    "hate"
+  ],
+  "svm": "svm.joblib",
+  "transformers": [
+    "AraBERT",
+    "TunBERT"
+  ],
+  "test_scores": {
+    "Macro F1": 0.7559,
+    "Hate F1": 0.6774,
+    "Accuracy": 0.806
+  },
+  "latin_model": "latin"
+}

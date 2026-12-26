@@ -1,0 +1,32 @@
+[client]
+toolbarMode = "viewer"  # hides the Deploy button; the theme switch needs this menu
+
+# Blue is the app's colour. Green, orange and red are kept for the answers.
+[theme]
+# One font for both Arabic and Latin letters.
+font = "'IBM Plex Sans Arabic':https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+headingFontSizes = ["2.25rem", "1.75rem", "1.375rem", "1.125rem", "1rem", "0.875rem"]
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+baseRadius = "medium"
+paddingTop = "0"
+paddingBottom = "3rem"
+
+[theme.light]
+primaryColor = "#1259a8"
+backgroundColor = "#f5f8fb"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#14253a"
+borderColor = "#ccd8e5"
+greenTextColor = "#17693a"
+orangeTextColor = "#96510a"
+redTextColor = "#b3242e"
+
+[theme.dark]
+primaryColor = "#3b80d2"
+backgroundColor = "#0f1b2a"
+secondaryBackgroundColor = "#182739"
+textColor = "#e6edf5"
+borderColor = "#34475d"
+greenTextColor = "#6fd397"
+orangeTextColor = "#f2b266"
+redTextColor = "#ff9196"

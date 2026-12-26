@@ -1,0 +1,11 @@
+# Installed libraries and temporary files
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Raw comments written by real people: do not publish
+Test/dataset/
+Kaggle/*.xlsx
+
+# Larger than GitHub's 100 MB limit per file: share them elsewhere (see GUIDE.md)
+*.safetensors
