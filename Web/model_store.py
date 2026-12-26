@@ -16,6 +16,7 @@ from text_cleaning import clean_text
 APP_DIR = Path(__file__).parent
 MODELS_DIR = APP_DIR / "models"
 COMBINED = "combined.json"
+LIGHT = "light"  # name of the combined model when its large files are missing: only its SVMs run
 MAX_LENGTH = 96  # same as in the Kaggle notebooks
 
 
@@ -34,16 +35,18 @@ def find_models():
     paths = [APP_DIR / "hate_speech_model.joblib"]
     if MODELS_DIR.is_dir():
         paths += sorted(MODELS_DIR.iterdir())
-    return {
+    models = {
         path.stem if path.is_file() else path.name: path
         for path in paths
         if (path.is_file() and path.suffix == ".joblib") or (path / "config.json").is_file() or is_complete(path)
     }
+    light = next((path for path in paths if (path / COMBINED).is_file() and not is_complete(path)), None)
+    return {**models, LIGHT: light} if light else models
 
 
 def part_names(path):
     """Names of the models inside a combined model, which can also run alone."""
-    if not (path / COMBINED).is_file():
+    if not is_complete(path):
         return []
     settings = json.loads((path / COMBINED).read_text(encoding="utf-8"))
     latin = path / settings.get("latin_model", "")
@@ -146,7 +149,10 @@ class CombinedModel:
         self.svm = joblib.load(path / settings["svm"])
         self.latin_model = load_model(path / settings["latin_model"]) if "latin_model" in settings else None
         self.names = settings["transformers"]
-        self.transformers = [TransformerModel(path / name) for name in settings["transformers"]]
+        if not is_complete(path):  # light version
+            self.names, self.description = [], "SVM"
+            self.test_scores = settings.get("svm_scores", {})
+        self.transformers = [TransformerModel(path / name) for name in self.names]
         if self.svm.classes_.tolist() != list(range(len(self.labels))) or any(m.labels != self.labels for m in self.transformers):
             raise ValueError("the combined models do not have the same labels")
 

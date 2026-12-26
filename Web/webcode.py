@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from model_store import find_models, is_latin, load_model, part_names, version_of
+from model_store import LIGHT, find_models, is_latin, load_model, part_names, version_of
 from text_cleaning import clean_text, has_content
 from theme_switch import theme_switch
 from translations import LANGUAGES, TEXTS
@@ -119,7 +119,9 @@ st.markdown(t("intro"))
 available = find_models()
 parts = {part: name for name, path in available.items() for part in part_names(path)}
 # Best model first, then the models it contains, then the others.
-choices = sorted([*available, *parts], key=lambda name: (name != DEFAULT_MODEL, name not in parts))
+choices = sorted([*available, *parts], key=lambda name: (name not in (DEFAULT_MODEL, LIGHT), name not in parts))
+if LIGHT in available:
+    st.caption(t("light"))
 if FINAL_MODEL is not None and FINAL_MODEL not in available:
     st.error(t("no_final", name=FINAL_MODEL))
     st.stop()
@@ -135,7 +137,7 @@ with st.container(border=True):
         chosen = [FINAL_MODEL]
     else:
         chosen = st.pills(t("models"), choices, selection_mode="multi", key="models", format_func=model_name,
-                          default=choices[:1], help=t("models_help"))
+                          default=choices[:1], help=None if LIGHT in available else t("models_help"))
     with st.form("comments", border=False):
         text = st.text_area(
             t("comments") if several else t("comment"),

@@ -26,7 +26,9 @@ TEXTS = {
         "latin": "Comments in Latin letters are checked by another model. It answers only Normal or Offensive "
                  "(insults or hate). It learned from labels chosen by an AI.",
         "alphabet": "This model did not learn this alphabet (Arabic or Latin letters), so its answer is not reliable.",
-        "model_names": {"combined": "Combined (best)", "hate_speech_model": "Old model"},
+        "light": "Light version, with the SVM models only. The [full version](https://github.com/wassimamdouni/Tunisian-Hate-Speech-Detection) "
+                 "also uses AraBERT, TunBERT and DziriBERT, and makes fewer mistakes.",
+        "model_names": {"light": "Light model", "combined": "Combined (best)", "hate_speech_model": "Old model"},
         "no_final": "The final model '{name}' was not found.",
         "no_model": "No model found. Run the training notebook in the Test folder, or add a model to Web/models.",
         "select_model": "Select at least one model.",
@@ -59,7 +61,9 @@ TEXTS = {
         "latin": "Les commentaires en lettres latines sont analysés par un autre modèle. Il répond seulement "
                  "Normal ou Offensant (injures ou haine). Il a appris à partir de classes choisies par une IA.",
         "alphabet": "Ce modèle n'a pas appris cet alphabet (lettres arabes ou latines) : sa réponse n'est pas fiable.",
-        "model_names": {"combined": "Combiné (meilleur)", "hate_speech_model": "Ancien modèle"},
+        "light": "Version légère, avec les modèles SVM seulement. La [version complète](https://github.com/wassimamdouni/Tunisian-Hate-Speech-Detection) "
+                 "utilise aussi AraBERT, TunBERT et DziriBERT, et fait moins d'erreurs.",
+        "model_names": {"light": "Modèle léger", "combined": "Combiné (meilleur)", "hate_speech_model": "Ancien modèle"},
         "no_final": "Le modèle final « {name} » est introuvable.",
         "no_model": "Aucun modèle trouvé. Exécutez le notebook du dossier Test, ou ajoutez un modèle dans Web/models.",
         "select_model": "Sélectionnez au moins un modèle.",
@@ -92,7 +96,9 @@ TEXTS = {
         "latin": "التعليقات المكتوبة بالحروف اللاتينية يحللها نموذج آخر. يجيب فقط بعادي أو جارح "
                  "(شتائم أو كراهية). وقد تعلّم من تصنيفات اختارها ذكاء اصطناعي.",
         "alphabet": "لم يتعلّم هذا النموذج هذه الحروف (العربية أو اللاتينية)، لذلك لا يمكن الوثوق بإجابته.",
-        "model_names": {"combined": "المدمج (الأفضل)", "hate_speech_model": "النموذج القديم"},
+        "light": "نسخة خفيفة تستخدم نماذج SVM فقط. [النسخة الكاملة](https://github.com/wassimamdouni/Tunisian-Hate-Speech-Detection) "
+                 "تستخدم أيضًا AraBERT وTunBERT وDziriBERT، وأخطاؤها أقل.",
+        "model_names": {"light": "النموذج الخفيف", "combined": "المدمج (الأفضل)", "hate_speech_model": "النموذج القديم"},
         "no_final": "لم يُعثر على النموذج النهائي «{name}».",
         "no_model": "لا يوجد أي نموذج. شغّل دفتر التدريب في مجلد Test، أو أضف نموذجًا إلى Web/models.",
         "select_model": "اختر نموذجًا واحدًا على الأقل.",

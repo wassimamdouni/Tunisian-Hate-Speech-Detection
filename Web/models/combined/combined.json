@@ -15,5 +15,8 @@
     "Hate F1": 0.6774,
     "Accuracy": 0.806
   },
+  "svm_scores": {
+    "Macro F1": 0.714
+  },
   "latin_model": "latin"
 }

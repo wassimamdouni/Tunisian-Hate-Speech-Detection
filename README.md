@@ -26,6 +26,8 @@ The two rows use different data and labels, so they cannot be compared with each
 
 For Arabic letters, accuracy is 0.806 and F1 on the *Hate* class is 0.677.
 
+The **light version** uses only the two SVMs, without the large model files. Its macro F1 is 0.714 for Arabic letters, and 0.881 (whole test) or 0.719 (random comments) for Latin letters.
+
 ## Main steps
 
 1. **First version:** ten classic and deep learning models trained on about 173,000 comments. A linear SVM was the best (macro F1 0.835).

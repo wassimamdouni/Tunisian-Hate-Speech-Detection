@@ -19,7 +19,7 @@ Three files are too large for GitHub:
     Web/models/combined/TunBERT/model.safetensors          219 MB
     Web/models/combined/latin/DziriBERT/model.safetensors  249 MB
 
-Copy them to these exact places. **Without them, the app still starts, but offers only the old model**, which confuses negative opinions with hate.
+Copy them to these exact places. **Without them, the app runs as a light version**: only the SVM models and the old model, in very little memory. It then needs only `requirements.txt`.
 
 You can also train the models again with the notebooks (section 5).
 
@@ -44,6 +44,7 @@ The page opens at http://localhost:8501. The first analysis can take a minute, w
 | SVM | Arabic and Latin letters | Same as Combined |
 | AraBERT, TunBERT | Arabic letters | Normal, Abusive, Hate |
 | DziriBERT | Latin letters | Normal, Offensive |
+| Light model | Arabic and Latin letters | Same as Combined, with the SVMs only (when the large files are missing) |
 | Old model | Both | Hate, Not hate |
 
 - **Abusive:** insults or swearing. **Hate:** an attack on a group. **Offensive:** either of the two.
@@ -83,7 +84,7 @@ Do not change `text_cleaning.py` without training again: the models need the sam
 
 | Problem | Solution |
 |---|---|
-| Only the old model is in the list | The large files are missing: see section 2 |
+| *Light model* is in the list instead of *Combined* | The large files are missing: see section 2 |
 | "This model needs more libraries" | Install `requirements-bert.txt` |
 | Port 8501 is already used | Add `--server.port 8502` to the start command |
 | An old version of the page stays | Stop the app with Ctrl+C and start it again |
